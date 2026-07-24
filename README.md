@@ -21,45 +21,96 @@ the final cited response.
 ## Architecture
 
 ```text
-Input Guardrails
-  -> Supervisor
-  -> Planner
-  -> Research Agent + Web Search Agent
-  -> Evidence Collector
-  -> Synthesizer
-  -> Critic
-  -> Human Review
-  -> Citation Formatter
-  -> Output Guardrails
-  -> Final Response
+                           User Query
+                                │
+                                ▼
+                     ┌────────────────────┐
+                     │  Input Guardrails  │
+                     └─────────┬──────────┘
+                               │
+                               ▼
+                     ┌────────────────────┐
+                     │     Supervisor     │
+                     └─────────┬──────────┘
+                               │
+                               ▼
+                     ┌────────────────────┐
+                     │      Planner       │
+                     └─────────┬──────────┘
+                               │
+                               ▼
+        ┌─────────────────────────────────────────┐
+        │     Research Agent + Web Search Agent   │
+        └──────────────────┬──────────────────────┘
+                           │
+                           ▼
+                 ┌────────────────────┐
+                 │ Evidence Collector │
+                 └─────────┬──────────┘
+                           │
+                           ▼
+                 ┌────────────────────┐
+                 │    Synthesizer     │
+                 └─────────┬──────────┘
+                           │
+                           ▼
+                 ┌────────────────────┐
+                 │      Critic        │
+                 └─────────┬──────────┘
+                           │
+                           ▼
+                 ┌────────────────────┐
+                 │    Human Review    │
+                 └─────────┬──────────┘
+                           │
+                           ▼
+                 ┌────────────────────┐
+                 │ Citation Formatter │
+                 └─────────┬──────────┘
+                           │
+                           ▼
+                 ┌────────────────────┐
+                 │ Output Guardrails  │
+                 └─────────┬──────────┘
+                           │
+                           ▼
+                     Final Response
 ```
 
-## Project Layout
+---
+
+## Project Structure
 
 ```text
 Agentic-Research-Engine/
-  .env.example
-  requirements.txt
-  pyproject.toml
-  README.md
-  api/
-    main.py
-  scripts/
-    run_query.py
-  src/
-    research_agent/
-      api_entrypoint.py
-      config.py
-      graph.py
-      state.py
-      cache/
-      guardrails/
-      llm/
-      nodes/
-      observability/
-      tools/
-      utils/
-  tests/
+│
+├── .env.example                 # Environment variables template
+├── requirements.txt             # Python dependencies
+├── pyproject.toml               # Project configuration
+├── README.md                    # Documentation
+│
+├── api/
+│   └── main.py                  # FastAPI entry point
+│
+├── scripts/
+│   └── run_query.py             # CLI execution script
+│
+├── src/
+│   └── research_agent/
+│       ├── api_entrypoint.py    # Internal API interface
+│       ├── config.py            # Configuration management
+│       ├── graph.py             # LangGraph workflow
+│       ├── state.py             # Shared state definitions
+│       │
+│       ├── cache/               # Caching utilities
+│       ├── guardrails/          # Input/output validation
+│       ├── llm/                 # LLM providers & wrappers
+│       ├── nodes/               # Agent node implementations
+│       ├── observability/       # Logging & tracing
+│       ├── tools/               # External tools & APIs
+│       └── utils/               # Helper utilities
+│
+└── tests/                       # Unit & integration tests
 ```
 
 ## Setup
